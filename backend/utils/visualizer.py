@@ -1,3 +1,8 @@
+import matplotlib
+# Use a non-interactive backend to avoid starting a GUI (prevents Tcl/Tk errors
+# when code runs in threads or on headless servers).
+matplotlib.use('Agg')
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -28,6 +33,9 @@ def create_platform_stats_chart(db_path, output_path):
     data = cursor.fetchall()
     platforms = [row[0] for row in data]
     counts = [row[1] for row in data]
+
+    # close DB connection after fetching
+    conn.close()
 
     # Create figure with transparent background
     plt.figure(figsize=(12, 6), facecolor='#121212')
